@@ -315,10 +315,12 @@ export class SmusUtils {
             const ssoInstanceId = arnParts[1] // Extract ssoins-6684636af7e1a207
             const issuerUrl = `https://identitycenter.amazonaws.com/${ssoInstanceId}`
 
-            // Extract region from domain URL
-            const region = this.extractRegionFromUrl(domainUrl)
+            // Extract the SSO region from the redirect URL hostname
+            // The redirect URL format is: https://oidc.{region}.amazonaws.com/authorize?...
+            const ssoRegionMatch = redirectUrl.hostname.match(/^oidc\.([a-z0-9-]+)\.amazonaws\.com$/)
+            const region = ssoRegionMatch?.[1] || this.extractRegionFromUrl(domainUrl)
 
-            this.logger.info('SMUS Auth: Extracted SSO instance info: %s', ssoInstanceId)
+            this.logger.info('SMUS Auth: Extracted SSO instance info: %s in region %s', ssoInstanceId, region)
 
             return {
                 issuerUrl,

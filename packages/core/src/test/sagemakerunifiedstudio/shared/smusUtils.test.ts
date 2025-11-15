@@ -240,7 +240,7 @@ describe('SmusUtils', () => {
                 ok: true,
                 json: sinon.stub().resolves({
                     redirectUrl:
-                        'https://example.com/oauth/authorize?client_id=arn%3Aaws%3Asso%3A%3A123456789%3Aapplication%2Fssoins-123%2Fapl-456',
+                        'https://oidc.us-east-2.amazonaws.com/oauth/authorize?client_id=arn%3Aaws%3Asso%3A%3A123456789%3Aapplication%2Fssoins-123%2Fapl-456',
                 }),
             }
             fetchStub.resolves(mockResponse)
@@ -251,6 +251,25 @@ describe('SmusUtils', () => {
             assert.strictEqual(result.issuerUrl, 'https://identitycenter.amazonaws.com/ssoins-123')
             assert.strictEqual(result.clientId, 'arn:aws:sso::123456789:application/ssoins-123/apl-456')
             assert.strictEqual(result.region, testRegion)
+        })
+
+        it('should extract SSO region from redirect URL when different from domain region', async () => {
+            const mockResponse = {
+                ok: true,
+                json: sinon.stub().resolves({
+                    redirectUrl:
+                        'https://oidc.us-west-1.amazonaws.com/oauth/authorize?client_id=arn%3Aaws%3Asso%3A%3A123456789%3Aapplication%2Fssoins-456%2Fapl-789',
+                }),
+            }
+            fetchStub.resolves(mockResponse)
+
+            const result = await SmusUtils.getSsoInstanceInfo(testDomainUrl)
+
+            assert.strictEqual(result.ssoInstanceId, 'ssoins-456')
+            assert.strictEqual(result.issuerUrl, 'https://identitycenter.amazonaws.com/ssoins-456')
+            assert.strictEqual(result.clientId, 'arn:aws:sso::123456789:application/ssoins-456/apl-789')
+            // Should use region from redirect URL (us-west-1), not domain URL region (us-east-2)
+            assert.strictEqual(result.region, 'us-west-1')
         })
 
         it('should throw error for missing redirect URL', async () => {
