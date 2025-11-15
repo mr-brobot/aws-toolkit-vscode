@@ -91,7 +91,7 @@ export class SmusAuthenticationProvider {
         })
 
         // Set initial context in case event does not trigger
-        void setSmusConnectedContext(this.isConnectionValid())
+        void setSmusConnectedContext(this.isConnected())
         void setSmusSpaceEnvironmentContext(SmusUtils.isInSmusSpaceEnvironment())
     }
 
