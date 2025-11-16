@@ -3,12 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { SsoProfile, SsoConnection } from '../../auth/connection'
+import { SsoProfile, SsoConnection, scopesSsoAccountAccess } from '../../auth/connection'
 
 /**
  * Scope for SageMaker Unified Studio authentication
+ * Uses the standard SSO account access scope required by AWS IAM Identity Center
  */
-export const scopeSmus = 'datazone:domain:access'
+export const scopeSmus = scopesSsoAccountAccess
 
 /**
  * SageMaker Unified Studio profile extending the base SSO profile
@@ -39,7 +40,7 @@ export function createSmusProfile(
     domainId: string,
     startUrl: string,
     region: string,
-    scopes = [scopeSmus]
+    scopes = scopeSmus
 ): SmusProfile & { readonly scopes: string[] } {
     return {
         scopes,
@@ -60,8 +61,8 @@ export function isValidSmusConnection(conn?: any): conn is SmusConnection {
     if (!conn || conn.type !== 'sso') {
         return false
     }
-    // Check if the connection has the required SMUS scope
-    const hasScope = Array.isArray(conn.scopes) && conn.scopes.includes(scopeSmus)
+    // Check if the connection has the required SMUS scope (sso:account:access)
+    const hasScope = Array.isArray(conn.scopes) && scopeSmus.every(scope => conn.scopes.includes(scope))
     // Check if the connection has the required SMUS properties
     const hasSmusProps = 'domainUrl' in conn && 'domainId' in conn
     return !!hasScope && !!hasSmusProps

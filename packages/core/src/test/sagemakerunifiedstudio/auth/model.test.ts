@@ -10,7 +10,7 @@ import {
     scopeSmus,
     SmusConnection,
 } from '../../../sagemakerunifiedstudio/auth/model'
-import { SsoConnection } from '../../../auth/connection'
+import { SsoConnection, scopesSsoAccountAccess } from '../../../auth/connection'
 
 describe('SMUS Auth Model', function () {
     const testDomainUrl = 'https://dzd_domainId.sagemaker.us-east-2.on.aws'
@@ -19,8 +19,9 @@ describe('SMUS Auth Model', function () {
     const testRegion = 'us-east-2'
 
     describe('scopeSmus', function () {
-        it('should have correct scope value', function () {
-            assert.strictEqual(scopeSmus, 'datazone:domain:access')
+        it('should use standard SSO account access scope', function () {
+            assert.deepStrictEqual(scopeSmus, scopesSsoAccountAccess)
+            assert.deepStrictEqual(scopeSmus, ['sso:account:access'])
         })
     })
 
@@ -33,7 +34,7 @@ describe('SMUS Auth Model', function () {
             assert.strictEqual(profile.startUrl, testStartUrl)
             assert.strictEqual(profile.ssoRegion, testRegion)
             assert.strictEqual(profile.type, 'sso')
-            assert.deepStrictEqual(profile.scopes, [scopeSmus])
+            assert.deepStrictEqual(profile.scopes, scopeSmus)
         })
 
         it('should create profile with custom scopes', function () {
@@ -70,7 +71,7 @@ describe('SMUS Auth Model', function () {
                 type: 'sso',
                 startUrl: testStartUrl,
                 ssoRegion: testRegion,
-                scopes: [scopeSmus],
+                scopes: scopeSmus,
                 label: 'Test SMUS Connection',
                 domainUrl: testDomainUrl,
                 domainId: testDomainId,
@@ -85,7 +86,7 @@ describe('SMUS Auth Model', function () {
                 type: 'sso',
                 startUrl: testStartUrl,
                 ssoRegion: testRegion,
-                scopes: ['sso:account:access'],
+                scopes: ['codecatalyst:read_write'], // Different scope
                 label: 'Test Connection',
                 domainUrl: testDomainUrl,
                 domainId: testDomainId,
@@ -100,7 +101,7 @@ describe('SMUS Auth Model', function () {
                 type: 'sso',
                 startUrl: testStartUrl,
                 ssoRegion: testRegion,
-                scopes: [scopeSmus],
+                scopes: scopeSmus,
                 label: 'Test Connection',
             } as SsoConnection
 
@@ -114,7 +115,7 @@ describe('SMUS Auth Model', function () {
                 label: 'Test IAM Connection',
                 domainUrl: testDomainUrl,
                 domainId: testDomainId,
-                scopes: [scopeSmus],
+                scopes: scopeSmus,
             }
 
             assert.strictEqual(isValidSmusConnection(nonSsoConnection), false)
@@ -163,7 +164,7 @@ describe('SMUS Auth Model', function () {
                 type: 'sso',
                 startUrl: testStartUrl,
                 ssoRegion: testRegion,
-                scopes: ['sso:account:access', scopeSmus, 'other:scope'],
+                scopes: [...scopeSmus, 'other:scope'],
                 label: 'Test SMUS Connection',
                 domainUrl: testDomainUrl,
                 domainId: testDomainId,
@@ -178,7 +179,7 @@ describe('SMUS Auth Model', function () {
                 type: 'sso',
                 startUrl: testStartUrl,
                 ssoRegion: testRegion,
-                scopes: [scopeSmus],
+                scopes: scopeSmus,
                 label: 'Test Connection',
                 domainId: testDomainId,
             }
@@ -192,7 +193,7 @@ describe('SMUS Auth Model', function () {
                 type: 'sso',
                 startUrl: testStartUrl,
                 ssoRegion: testRegion,
-                scopes: [scopeSmus],
+                scopes: scopeSmus,
                 label: 'Test Connection',
                 domainUrl: testDomainUrl,
             }
@@ -208,7 +209,7 @@ describe('SMUS Auth Model', function () {
                 type: 'sso',
                 startUrl: testStartUrl,
                 ssoRegion: testRegion,
-                scopes: [scopeSmus],
+                scopes: scopeSmus,
                 label: 'Test SMUS Connection',
                 domainUrl: testDomainUrl,
                 domainId: testDomainId,

@@ -22,7 +22,7 @@ describe('SageMakerUnifiedStudioAuthInfoNode', function () {
             type: 'sso',
             startUrl: 'https://identitycenter.amazonaws.com/ssoins-testInstanceId',
             ssoRegion: 'us-east-2',
-            scopes: ['datazone:domain:access'],
+            scopes: ['sso:account:access'],
             label: 'Test SMUS Connection',
             domainUrl: 'https://dzd_domainId.sagemaker.us-east-2.on.aws',
             domainId: 'dzd_domainId',

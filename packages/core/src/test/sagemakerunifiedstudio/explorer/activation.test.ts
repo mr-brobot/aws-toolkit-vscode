@@ -202,7 +202,7 @@ describe('SMUS Explorer Activation', function () {
                     type: 'sso',
                     startUrl: 'https://identitycenter.amazonaws.com/ssoins-testInstanceId',
                     ssoRegion: 'us-east-1',
-                    scopes: ['datazone:domain:access'],
+                    scopes: ['sso:account:access'],
                     label: 'Test Connection',
                 } as any
 
@@ -247,7 +247,7 @@ describe('SMUS Explorer Activation', function () {
                     type: 'sso',
                     startUrl: 'https://identitycenter.amazonaws.com/ssoins-testInstanceId',
                     ssoRegion: 'us-east-1',
-                    scopes: ['datazone:domain:access'],
+                    scopes: ['sso:account:access'],
                     label: 'Test Connection',
                 } as any
                 const error = new Error('Reauthentication failed')

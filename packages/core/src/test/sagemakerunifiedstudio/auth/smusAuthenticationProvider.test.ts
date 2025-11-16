@@ -52,7 +52,7 @@ describe('SmusAuthenticationProvider', function () {
         type: 'sso',
         startUrl: 'https://identitycenter.amazonaws.com/ssoins-testInstanceId',
         ssoRegion: testRegion,
-        scopes: ['datazone:domain:access'],
+        scopes: ['sso:account:access'],
         label: 'Test SMUS Connection',
         domainUrl: testDomainUrl,
         domainId: testDomainId,
